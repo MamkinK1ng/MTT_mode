@@ -4,3 +4,4 @@ __pycache__/
 data/index.json
 data/server.log
 start_test.log
+backup.log
