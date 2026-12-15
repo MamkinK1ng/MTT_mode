@@ -1,0 +1,2009 @@
+{
+  "tournament_types": [
+    {
+      "id": "classic",
+      "label": "Classic"
+    },
+    {
+      "id": "pko",
+      "label": "PKO"
+    },
+    {
+      "id": "aof",
+      "label": "AoF"
+    }
+  ],
+  "field_sizes": [
+    1000,
+    500,
+    200,
+    100
+  ],
+  "phases": [
+    {
+      "id": "100left",
+      "label": "100% left"
+    },
+    {
+      "id": "75left",
+      "label": "75% left"
+    },
+    {
+      "id": "50left",
+      "label": "50% left"
+    },
+    {
+      "id": "25left",
+      "label": "25% left"
+    },
+    {
+      "id": "15left",
+      "label": "Бабл"
+    },
+    {
+      "id": "10left",
+      "label": "осталось 10%"
+    },
+    {
+      "id": "5left",
+      "label": "осталось 5%"
+    },
+    {
+      "id": "3tables",
+      "label": "3 стола"
+    },
+    {
+      "id": "2tables",
+      "label": "2 стола"
+    },
+    {
+      "id": "final_table",
+      "label": "Финальный стол"
+    }
+  ],
+  "table_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "positions_by_table_size": {
+    "2": [
+      "SB",
+      "BB"
+    ],
+    "3": [
+      "BTN",
+      "SB",
+      "BB"
+    ],
+    "4": [
+      "CO",
+      "BTN",
+      "SB",
+      "BB"
+    ],
+    "5": [
+      "HJ",
+      "CO",
+      "BTN",
+      "SB",
+      "BB"
+    ],
+    "6": [
+      "LJ",
+      "HJ",
+      "CO",
+      "BTN",
+      "SB",
+      "BB"
+    ],
+    "7": [
+      "UTG1",
+      "LJ",
+      "HJ",
+      "CO",
+      "BTN",
+      "SB",
+      "BB"
+    ],
+    "8": [
+      "UTG",
+      "UTG1",
+      "LJ",
+      "HJ",
+      "CO",
+      "BTN",
+      "SB",
+      "BB"
+    ]
+  },
+  "lines": [
+    {
+      "id": "open",
+      "label": "Открывающее действие"
+    }
+  ],
+  "stack_sets": [
+    {
+      "id": "sms13kjtf4lid",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 42,
+        "UTG1": 39,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 11,
+        "SB": 42,
+        "BB": 49
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms13wonl0jqb",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 42,
+        "UTG1": 39,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 11,
+        "SB": 42,
+        "BB": 6
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms15k7jd6ita",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 29,
+        "UTG1": 35,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 9,
+        "SB": 38,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms16cwphs4do",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 38,
+        "UTG1": 41,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 9,
+        "SB": 29,
+        "BB": 35
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms1728820dul",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 38,
+        "UTG1": 41,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 7,
+        "SB": 29,
+        "BB": 35
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms18hq0z01ns",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 38,
+        "UTG1": 41,
+        "LJ": 22,
+        "HJ": 18,
+        "CO": 40,
+        "BTN": 28,
+        "SB": 15,
+        "BB": 35
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms19jkfvbfuk",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 38,
+        "UTG1": 41,
+        "LJ": 22,
+        "HJ": 18,
+        "CO": 40,
+        "BTN": 28,
+        "SB": 13,
+        "BB": 35
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms1i0eibo3pi",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 30,
+        "UTG1": 34,
+        "LJ": 25,
+        "HJ": 40,
+        "CO": 40,
+        "BTN": 28,
+        "SB": 11,
+        "BB": 28
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms1w4l7yh5u1",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 30,
+        "UTG1": 34,
+        "LJ": 25,
+        "HJ": 40,
+        "CO": 40,
+        "BTN": 28,
+        "SB": 9,
+        "BB": 28
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms24xo6rafot",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 37,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 28,
+        "BTN": 45,
+        "SB": 38,
+        "BB": 42
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms25kkqg5gtt",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 36,
+      "stacks": {
+        "UTG": 4,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 28,
+        "BTN": 17,
+        "SB": 30,
+        "BB": 10
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms27zcctz4l3",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 36,
+      "stacks": {
+        "UTG": 37,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 28,
+        "BTN": 15,
+        "SB": 38,
+        "BB": 42
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms28us95rto4",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 36,
+      "stacks": {
+        "UTG": 37,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 28,
+        "BTN": 5,
+        "SB": 38,
+        "BB": 42
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms29jk19v6g7",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 36,
+      "stacks": {
+        "UTG": 38,
+        "UTG1": 41,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 7,
+        "SB": 29,
+        "BB": 35
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms29x6tvg7ud",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "100left",
+      "table_size": 8,
+      "avg": 80,
+      "stacks": {
+        "UTG": 80,
+        "UTG1": 80,
+        "LJ": 80,
+        "HJ": 80,
+        "CO": 80,
+        "BTN": 80,
+        "SB": 80,
+        "BB": 80
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms3ade3dzskr",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 36,
+      "stacks": {
+        "UTG": 37,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 12,
+        "BTN": 32,
+        "SB": 38,
+        "BB": 42
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms3b777hnc02",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 36,
+      "stacks": {
+        "UTG": 37,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 10,
+        "BTN": 32,
+        "SB": 38,
+        "BB": 42
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms3d73v4nl1j",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 36,
+      "stacks": {
+        "UTG": 37,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 8,
+        "BTN": 32,
+        "SB": 38,
+        "BB": 42
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms3ec3tvhf6n",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "15left",
+      "table_size": 8,
+      "avg": 26,
+      "stacks": {
+        "UTG": 30,
+        "UTG1": 18,
+        "LJ": 28,
+        "HJ": 25,
+        "CO": 15,
+        "BTN": 30,
+        "SB": 40,
+        "BB": 23
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms3eskg0id9v",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "15left",
+      "table_size": 8,
+      "avg": 26,
+      "stacks": {
+        "UTG": 26,
+        "UTG1": 26,
+        "LJ": 26,
+        "HJ": 26,
+        "CO": 26,
+        "BTN": 26,
+        "SB": 26,
+        "BB": 26
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms40yy9phrdx",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 8,
+      "avg": 45,
+      "stacks": {
+        "UTG": 32,
+        "UTG1": 61,
+        "LJ": 13,
+        "HJ": 17,
+        "CO": 160,
+        "BTN": 66,
+        "SB": 38,
+        "BB": 12
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms47vf04fd9b",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 8,
+      "avg": 45,
+      "stacks": {
+        "UTG": 32,
+        "UTG1": 40,
+        "LJ": 13,
+        "HJ": 17,
+        "CO": 160,
+        "BTN": 63,
+        "SB": 38,
+        "BB": 60
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms4apbbj49x4",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 7,
+      "avg": 30,
+      "stacks": {
+        "UTG1": 19,
+        "LJ": 41,
+        "HJ": 10,
+        "CO": 119,
+        "BTN": 40,
+        "SB": 9,
+        "BB": 2
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms4b7990dpby",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 4,
+      "avg": 30,
+      "stacks": {
+        "CO": 20,
+        "BTN": 19,
+        "SB": 54,
+        "BB": 26
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms4bma221fef",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 4,
+      "avg": 20,
+      "stacks": {
+        "CO": 33,
+        "BTN": 18,
+        "SB": 14,
+        "BB": 8
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms4c3j67ug0c",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 4,
+      "avg": 14,
+      "stacks": {
+        "CO": 11,
+        "BTN": 25,
+        "SB": 18,
+        "BB": 7
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms4cecwmtfrb",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 4,
+      "avg": 11,
+      "stacks": {
+        "CO": 33,
+        "BTN": 18,
+        "SB": 14.4,
+        "BB": 9.5
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms4ta8rwgw1y",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "final_table",
+      "table_size": 4,
+      "avg": 13,
+      "stacks": {
+        "CO": 17,
+        "BTN": 13,
+        "SB": 10,
+        "BB": 20
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms5b5talj1sx",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "100left",
+      "table_size": 8,
+      "avg": 80,
+      "stacks": {
+        "UTG": 80,
+        "UTG1": 80,
+        "LJ": 80,
+        "HJ": 80,
+        "CO": 80,
+        "BTN": 80,
+        "SB": 80,
+        "BB": 80
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms5ccmhjn3yh",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 30,
+      "stacks": {
+        "UTG": 30,
+        "UTG1": 30,
+        "LJ": 30,
+        "HJ": 30,
+        "CO": 30,
+        "BTN": 30,
+        "SB": 30,
+        "BB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms7jv9xprvtb",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 30,
+      "stacks": {
+        "UTG": 37,
+        "UTG1": 39,
+        "LJ": 33,
+        "HJ": 37,
+        "CO": 28,
+        "BTN": 45,
+        "SB": 30,
+        "BB": 25
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms7ns1w2jpvf",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 20,
+        "UTG1": 24,
+        "LJ": 19,
+        "HJ": 15,
+        "CO": 23,
+        "BTN": 25,
+        "SB": 19,
+        "BB": 27
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms8p6wtls8iu",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 45,
+      "stacks": {
+        "UTG": 60,
+        "UTG1": 35,
+        "LJ": 45,
+        "HJ": 42,
+        "CO": 18,
+        "BTN": 15,
+        "SB": 25,
+        "BB": 50
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms8qeuvl426i",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 45,
+      "stacks": {
+        "UTG": 5,
+        "UTG1": 35,
+        "LJ": 45,
+        "HJ": 42,
+        "CO": 15,
+        "BTN": 13,
+        "SB": 20,
+        "BB": 50
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms8ru3hl8bog",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 10,
+        "UTG1": 30,
+        "LJ": 40,
+        "HJ": 45,
+        "CO": 13,
+        "BTN": 11,
+        "SB": 15,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms8t6qnde83x",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 35,
+        "LJ": 45,
+        "HJ": 42,
+        "CO": 11,
+        "BTN": 9,
+        "SB": 13,
+        "BB": 5
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms8tulrefzjt",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 22,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 35,
+        "LJ": 8,
+        "HJ": 18,
+        "CO": 9,
+        "BTN": 7,
+        "SB": 11,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "sms8uvjjm964i",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 22,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 35,
+        "LJ": 8,
+        "HJ": 18,
+        "CO": 7,
+        "BTN": 5,
+        "SB": 13,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscuncbvkjah",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 30,
+      "stacks": {
+        "BB": 30,
+        "SB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscvoo8jt634",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 22,
+      "stacks": {
+        "BB": 15,
+        "SB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscvwta3rr1b",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 20,
+      "stacks": {
+        "BB": 13,
+        "SB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscw2n8zv13t",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 22,
+      "stacks": {
+        "BB": 11,
+        "SB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscw7yrnvtzi",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 18,
+      "stacks": {
+        "BB": 9,
+        "SB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscwd7sz5qey",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 16,
+      "stacks": {
+        "BB": 7,
+        "SB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscwhqq3vxd3",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 16,
+      "stacks": {
+        "BB": 5,
+        "SB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscwot2bw9or",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 16,
+      "stacks": {
+        "BB": 30,
+        "SB": 5
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscwpy8jh9b3",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 16,
+      "stacks": {
+        "BB": 30,
+        "SB": 7
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscwwl4z5fia",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 18,
+      "stacks": {
+        "BB": 30,
+        "SB": 9
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smscx1ojnn0si",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 22,
+      "stacks": {
+        "BB": 30,
+        "SB": 11
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smseo5k8pmepf",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "100left",
+      "table_size": 8,
+      "avg": 60,
+      "stacks": {
+        "UTG": 70,
+        "UTG1": 61,
+        "LJ": 128,
+        "HJ": 63,
+        "CO": 40,
+        "BTN": 46,
+        "SB": 47,
+        "BB": 86
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smser7niy0a67",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 30,
+      "stacks": {
+        "UTG": 16,
+        "UTG1": 39,
+        "LJ": 20,
+        "HJ": 35,
+        "CO": 16.5,
+        "BTN": 25,
+        "SB": 42,
+        "BB": 49
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsfib00vr0ws",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 40,
+      "stacks": {
+        "UTG": 60,
+        "UTG1": 45,
+        "LJ": 100,
+        "HJ": 22,
+        "CO": 12,
+        "BTN": 35,
+        "SB": 80,
+        "BB": 14
+      },
+      "bounties": {
+        "UTG": 3.75,
+        "UTG1": 3.75,
+        "LJ": 3.75,
+        "HJ": 3.75,
+        "CO": 3.75,
+        "BTN": 3.75,
+        "SB": 3.75,
+        "BB": 2.5
+      },
+      "starred": false
+    },
+    {
+      "id": "smsfope74ytd2",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 24,
+      "stacks": {
+        "UTG": 32,
+        "UTG1": 18,
+        "LJ": 15,
+        "HJ": 11,
+        "CO": 26,
+        "BTN": 28,
+        "SB": 37,
+        "BB": 26
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsfsamncg3zb",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 38,
+        "UTG1": 41,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 35,
+        "SB": 7,
+        "BB": 35
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsg4ldyac92z",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 43,
+      "stacks": {
+        "BB": 40,
+        "SB": 45
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsg6oiurozcy",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "100left",
+      "table_size": 8,
+      "avg": 50,
+      "stacks": {
+        "UTG": 55,
+        "UTG1": 58,
+        "LJ": 66,
+        "HJ": 68,
+        "CO": 27,
+        "BTN": 34,
+        "SB": 45,
+        "BB": 55
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsj45gmlwpnp",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 30,
+      "stacks": {
+        "UTG": 60,
+        "UTG1": 35,
+        "LJ": 45,
+        "HJ": 42,
+        "CO": 18,
+        "BTN": 15,
+        "SB": 25,
+        "BB": 50
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsq4paig1rk8",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "15left",
+      "table_size": 8,
+      "avg": 35,
+      "stacks": {
+        "UTG": 58,
+        "UTG1": 17,
+        "LJ": 24,
+        "HJ": 8,
+        "CO": 55,
+        "BTN": 60,
+        "SB": 43,
+        "BB": 11
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsq72gzaykny",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "10left",
+      "table_size": 8,
+      "avg": 15,
+      "stacks": {
+        "UTG": 14.5,
+        "UTG1": 5.5,
+        "LJ": 11,
+        "HJ": 14,
+        "CO": 32,
+        "BTN": 17.5,
+        "SB": 29,
+        "BB": 14.5
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsqaam7glxrw",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 23,
+      "stacks": {
+        "UTG": 25,
+        "UTG1": 21,
+        "LJ": 50,
+        "HJ": 22,
+        "CO": 35,
+        "BTN": 20,
+        "SB": 25,
+        "BB": 12
+      },
+      "bounties": {
+        "UTG": 3.75,
+        "UTG1": 3.75,
+        "LJ": 3.75,
+        "HJ": 3.75,
+        "CO": 3.75,
+        "BTN": 3.75,
+        "SB": 3.75,
+        "BB": 3.75
+      },
+      "starred": false
+    },
+    {
+      "id": "smsrb2acupcob",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 3,
+      "avg": 40,
+      "stacks": {
+        "BTN": 21,
+        "SB": 90,
+        "BB": 26
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smsrflhnmm3ma",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 3,
+      "avg": 40,
+      "stacks": {
+        "BTN": 21,
+        "SB": 90,
+        "BB": 26
+      },
+      "bounties": {
+        "BTN": 30,
+        "SB": 30,
+        "BB": 30
+      },
+      "starred": false
+    },
+    {
+      "id": "smuaoi7umf1v5",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 30,
+      "stacks": {
+        "SB": 40,
+        "BB": 20
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smuaoyzsuus8w",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "final_table",
+      "table_size": 2,
+      "avg": 25,
+      "stacks": {
+        "SB": 15,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smumoopjxam9l",
+      "ttype": "classic",
+      "field": 100,
+      "phase": "100left",
+      "table_size": 8,
+      "avg": 100,
+      "stacks": {
+        "UTG": 95,
+        "UTG1": 90,
+        "LJ": 110,
+        "HJ": 105,
+        "CO": 60,
+        "BTN": 140,
+        "SB": 100,
+        "BB": 100
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvbkx3d3xn7k",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "10left",
+      "table_size": 8,
+      "avg": 15,
+      "stacks": {
+        "UTG": 33,
+        "UTG1": 13,
+        "LJ": 17,
+        "HJ": 6,
+        "CO": 11,
+        "BTN": 14,
+        "SB": 15,
+        "BB": 10
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvbmzc00yi8q",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "10left",
+      "table_size": 8,
+      "avg": 15,
+      "stacks": {
+        "UTG": 11,
+        "UTG1": 14,
+        "LJ": 12,
+        "HJ": 10,
+        "CO": 15,
+        "BTN": 10,
+        "SB": 12,
+        "BB": 20
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvboiuqhae0d",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "10left",
+      "table_size": 8,
+      "avg": 15,
+      "stacks": {
+        "UTG": 20,
+        "UTG1": 14,
+        "LJ": 12,
+        "HJ": 10,
+        "CO": 18,
+        "BTN": 22,
+        "SB": 12,
+        "BB": 3
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvbpmllt6uxf",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "10left",
+      "table_size": 8,
+      "avg": 15,
+      "stacks": {
+        "UTG": 16,
+        "UTG1": 8,
+        "LJ": 14,
+        "HJ": 12,
+        "CO": 13,
+        "BTN": 12,
+        "SB": 8,
+        "BB": 17
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvzfrcy2nza6",
+      "ttype": "classic",
+      "field": 1000,
+      "phase": "5left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 40,
+        "LJ": 16,
+        "HJ": 17,
+        "CO": 9,
+        "BTN": 50,
+        "SB": 40,
+        "BB": 4
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvzg77ddbx7q",
+      "ttype": "classic",
+      "field": 1000,
+      "phase": "5left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 7,
+        "UTG1": 10,
+        "LJ": 17,
+        "HJ": 13,
+        "CO": 11,
+        "BTN": 15,
+        "SB": 35,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvzh06xz4izq",
+      "ttype": "classic",
+      "field": 1000,
+      "phase": "5left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 9,
+        "UTG1": 12,
+        "LJ": 14,
+        "HJ": 11,
+        "CO": 7,
+        "BTN": 13,
+        "SB": 25,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvzitjqy4dye",
+      "ttype": "classic",
+      "field": 1000,
+      "phase": "5left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 25,
+        "LJ": 30,
+        "HJ": 9,
+        "CO": 14,
+        "BTN": 9,
+        "SB": 10,
+        "BB": 25
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvzj1pdd6y7n",
+      "ttype": "classic",
+      "field": 1000,
+      "phase": "5left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 30,
+        "LJ": 10,
+        "HJ": 7,
+        "CO": 16,
+        "BTN": 11,
+        "SB": 8,
+        "BB": 25
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smvzj5m693g5n",
+      "ttype": "classic",
+      "field": 1000,
+      "phase": "5left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 30,
+        "LJ": 12,
+        "HJ": 15,
+        "CO": 22,
+        "BTN": 7,
+        "SB": 13,
+        "BB": 25
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smw5mv6kxczym",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 6,
+        "UTG1": 8,
+        "LJ": 10,
+        "HJ": 14,
+        "CO": 15,
+        "BTN": 25,
+        "SB": 35,
+        "BB": 9
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smw5nns7s8qyf",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 22,
+      "stacks": {
+        "UTG": 12,
+        "UTG1": 10,
+        "LJ": 14,
+        "HJ": 8,
+        "CO": 29,
+        "BTN": 13,
+        "SB": 7,
+        "BB": 18
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smw7vt2c2s220",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 40,
+        "LJ": 5,
+        "HJ": 9,
+        "CO": 21,
+        "BTN": 18,
+        "SB": 50,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smw7w7m7tlqy9",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "50left",
+      "table_size": 8,
+      "avg": 22,
+      "stacks": {
+        "UTG": 7,
+        "UTG1": 15,
+        "LJ": 62,
+        "HJ": 51,
+        "CO": 45,
+        "BTN": 66,
+        "SB": 55,
+        "BB": 9
+      },
+      "bounties": {
+        "UTG": 2.5,
+        "UTG1": 3.75,
+        "LJ": 3.75,
+        "HJ": 3.75,
+        "CO": 3.75,
+        "BTN": 3.75,
+        "SB": 3.75,
+        "BB": 2.5
+      },
+      "starred": false
+    },
+    {
+      "id": "smx7museoclo3",
+      "ttype": "aof",
+      "field": "any",
+      "phase": "any",
+      "table_size": 4,
+      "avg": 8,
+      "stacks": {
+        "CO": 8,
+        "BTN": 8,
+        "SB": 8,
+        "BB": 8
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxdwk017zdqg",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 30,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 35,
+        "LJ": 25,
+        "HJ": 25,
+        "CO": 30,
+        "BTN": 30,
+        "SB": 30,
+        "BB": 4
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxjivobj4g8r",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "100left",
+      "table_size": 8,
+      "avg": 40,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 40,
+        "LJ": 40,
+        "HJ": 40,
+        "CO": 40,
+        "BTN": 40,
+        "SB": 40,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxjmt55h30zg",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 4,
+        "UTG1": 35,
+        "LJ": 45,
+        "HJ": 35,
+        "CO": 25,
+        "BTN": 18,
+        "SB": 9,
+        "BB": 25
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxjnyrbgz3he",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 8,
+        "UTG1": 25,
+        "LJ": 30,
+        "HJ": 32,
+        "CO": 45,
+        "BTN": 35,
+        "SB": 17,
+        "BB": 11
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxjp8bx7g14d",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 18,
+      "stacks": {
+        "UTG": 21,
+        "UTG1": 6,
+        "LJ": 20,
+        "HJ": 22,
+        "CO": 20,
+        "BTN": 45,
+        "SB": 20,
+        "BB": 13
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxjq00v60xjh",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 28,
+      "stacks": {
+        "UTG": 33,
+        "UTG1": 24,
+        "LJ": 22,
+        "HJ": 28,
+        "CO": 30,
+        "BTN": 40,
+        "SB": 5,
+        "BB": 30
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxk2kcx4y71k",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 18,
+      "stacks": {
+        "UTG": 16,
+        "UTG1": 18,
+        "LJ": 6,
+        "HJ": 10,
+        "CO": 30,
+        "BTN": 32,
+        "SB": 30,
+        "BB": 15
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxk65a7ybgvt",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 40,
+      "stacks": {
+        "UTG": 40,
+        "UTG1": 40,
+        "LJ": 40,
+        "HJ": 40,
+        "CO": 40,
+        "BTN": 40,
+        "SB": 40,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxkdtx9tdgnf",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 18,
+      "stacks": {
+        "UTG": 6,
+        "UTG1": 20,
+        "LJ": 10,
+        "HJ": 50,
+        "CO": 21,
+        "BTN": 20,
+        "SB": 35,
+        "BB": 12
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxocsnwe4inf",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 8,
+        "UTG1": 39,
+        "LJ": 20,
+        "HJ": 15,
+        "CO": 40,
+        "BTN": 9,
+        "SB": 42,
+        "BB": 45
+      },
+      "bounties": {
+        "UTG": 5.5,
+        "UTG1": 5.5,
+        "LJ": 5.5,
+        "HJ": 5.5,
+        "CO": 5.5,
+        "BTN": 5.5,
+        "SB": 5.5,
+        "BB": 5.5
+      },
+      "starred": false
+    },
+    {
+      "id": "smxodd6zo9ckv",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 25,
+        "UTG1": 4,
+        "LJ": 20,
+        "HJ": 9,
+        "CO": 40,
+        "BTN": 18,
+        "SB": 42,
+        "BB": 45
+      },
+      "bounties": {
+        "UTG": 5.5,
+        "UTG1": 5.5,
+        "LJ": 5.5,
+        "HJ": 5.5,
+        "CO": 5.5,
+        "BTN": 5.5,
+        "SB": 5.5,
+        "BB": 5.5
+      },
+      "starred": false
+    },
+    {
+      "id": "smxoduf9812w3",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 25,
+        "UTG1": 31,
+        "LJ": 7,
+        "HJ": 12,
+        "CO": 40,
+        "BTN": 13,
+        "SB": 42,
+        "BB": 45
+      },
+      "bounties": {
+        "UTG": 5.5,
+        "UTG1": 5.5,
+        "LJ": 5.5,
+        "HJ": 5.5,
+        "CO": 5.5,
+        "BTN": 5.5,
+        "SB": 5.5,
+        "BB": 5.5
+      },
+      "starred": false
+    },
+    {
+      "id": "smxog2462acqw",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "15left",
+      "table_size": 8,
+      "avg": 25,
+      "stacks": {
+        "UTG": 5,
+        "UTG1": 40,
+        "LJ": 35,
+        "HJ": 28,
+        "CO": 25,
+        "BTN": 11,
+        "SB": 29,
+        "BB": 40
+      },
+      "bounties": {
+        "UTG": 5,
+        "UTG1": 10,
+        "LJ": 10,
+        "HJ": 10,
+        "CO": 10,
+        "BTN": 5,
+        "SB": 10,
+        "BB": 10
+      },
+      "starred": false
+    },
+    {
+      "id": "smxogzm2xa79y",
+      "ttype": "pko",
+      "field": 500,
+      "phase": "25left",
+      "table_size": 8,
+      "avg": 24,
+      "stacks": {
+        "UTG": 22,
+        "UTG1": 5,
+        "LJ": 25,
+        "HJ": 29,
+        "CO": 29,
+        "BTN": 40,
+        "SB": 30,
+        "BB": 33
+      },
+      "bounties": {
+        "UTG": 5,
+        "UTG1": 3.75,
+        "LJ": 5,
+        "HJ": 5,
+        "CO": 5,
+        "BTN": 5,
+        "SB": 5,
+        "BB": 5
+      },
+      "starred": false
+    },
+    {
+      "id": "smxom50vx4cup",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "15left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 5,
+        "UTG1": 35,
+        "LJ": 25,
+        "HJ": 23,
+        "CO": 30,
+        "BTN": 11,
+        "SB": 30,
+        "BB": 20
+      },
+      "bounties": {},
+      "starred": false
+    },
+    {
+      "id": "smxomzb5oapi1",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "15left",
+      "table_size": 8,
+      "avg": 22,
+      "stacks": {
+        "UTG": 10,
+        "UTG1": 35,
+        "LJ": 25,
+        "HJ": 23,
+        "CO": 13,
+        "BTN": 33,
+        "SB": 30,
+        "BB": 20
+      },
+      "bounties": {},
+      "starred": false
+    }
+  ]
+}

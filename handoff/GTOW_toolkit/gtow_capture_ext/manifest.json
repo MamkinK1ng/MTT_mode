@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "GTOW Capture",
+  "version": "2.0",
+  "description": "Сохраняет каждый открытый узел дерева GTO Wizard в один JSON-файл на дерево, без повторов.",
+  "permissions": ["downloads", "storage", "unlimitedStorage"],
+  "host_permissions": ["https://app.gtowizard.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://app.gtowizard.com/*"],
+      "js": ["early.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://app.gtowizard.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "GTOW Capture: клик — вкл/выкл" }
+}

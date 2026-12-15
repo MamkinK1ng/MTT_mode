@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTOW Ranges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Values taken from GTO Wizard's own computed styles (scaled to a 14px root). */
+:root {
+  --bg: #121212;          /* page */
+  --cell-empty: #1e1e1e;  /* empty matrix cell, card background */
+  --card: #1e1e1e;
+  --card-active: #262626; /* active card actions */
+  --sel: #3f3f3f;         /* selected action in a card */
+  --hero: #aafbb2;        /* active card border + title */
+  --text: #f5f5f5;
+  --text-dim: #9f9f9f;
+  --text-faint: #5f6368;
+  --border: #262626;
+  --font: Inter, sans-serif;
+}
+* { box-sizing: border-box; }
+html { font-size: 14px; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 1rem; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ---- top: context + history cards ---- */
+.top { display: flex; gap: 4px; padding: 6px; overflow-x: auto; flex: none; }
+.ctx { flex: none; width: 11em; height: 8.75em; padding: .5em .8em; background: var(--card); border-radius: 4px; display: flex; flex-direction: column; gap: .2em; }
+.ctx .row1 { display: flex; justify-content: space-between; align-items: center; }
+.ctx .avg { font-weight: 700; font-size: .9em; }
+.bf-btn { border: 0; border-radius: 4px; background: var(--card-active); color: var(--text); font: 700 .75em var(--font); padding: .25em .5em; cursor: pointer; }
+.bf-btn:hover { background: var(--sel); }
+
+/* ---- bubble factor dialog (wizard: "Фактор бабла") ---- */
+.bf-overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-start; justify-content: flex-start; padding: 70px 0 0 170px; }
+.bf-dialog { background: #1e1e1e; border: 1px solid #333; border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.6); padding: .6em .8em .8em; max-width: calc(100vw - 32px); overflow: auto; }
+.bf-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; padding: .2em .2em .7em; }
+.bf-head button { background: none; border: 0; color: var(--text); font-size: 1.4em; cursor: pointer; line-height: 1; }
+.bf-table { border-collapse: separate; border-spacing: 2px; }
+.bf-table th { background: var(--card-active); font-size: .8em; font-weight: 700; padding: .35em .6em; line-height: 1.2; text-align: center; }
+.bf-table th b { display: block; font-weight: 600; color: var(--text); }
+.bf-table td { width: 3.8em; height: 3.8em; text-align: center; font-weight: 600; font-size: .8em; color: #fff; line-height: 1.35; border-radius: 2px; }
+.bf-table td.self { background: var(--card); }
+.bf-table td .r { display: block; }
+.bf-table td .f { display: block; font-weight: 500; opacity: .95; }
+.bf-note { color: var(--text-dim); font-size: .75em; padding-top: .6em; }
+.ctx .avg small { font-weight: 500; color: var(--text-dim); }
+.ctx .meta { color: var(--text-dim); font-size: .85em; font-weight: 500; }
+.ctx .meta::before { content: "• "; }
+.ctx select { width: 100%; background: var(--card-active); color: var(--text); border: 0; border-radius: 4px; padding: 2px; font: 500 .75em var(--font); }
+.ctx-btns { margin-top: auto; display: flex; gap: 4px; white-space: nowrap; }
+.ctx label, .lib-btn { font: 600 .75em var(--font); color: var(--text); cursor: pointer; background: var(--card-active); border: 0; border-radius: 4px; padding: .3em .6em; }
+.ctx label:hover, .lib-btn:hover { background: var(--sel); }
+.ctx input { display: none; }
+
+/* ---- solutions library (wizard: "Библиотека решений") ---- */
+.lib-overlay { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lib { background: #1e1e1e; border: 1px solid #333; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.6); width: min(1000px, 100%); height: min(680px, 100%); display: flex; flex-direction: column; overflow: hidden; }
+.lib-head { display: flex; align-items: center; justify-content: space-between; padding: .7em 1em; background: #171717; border-bottom: 1px solid #2c2c2c; }
+.lib-head .t { font-weight: 700; font-size: 1.05em; }
+.lib-head button { background: none; border: 0; color: var(--text); font-size: 1.5em; cursor: pointer; line-height: 1; }
+/* payouts dialog (wizard: "Выплаты") */
+.pay { background: #1e1e1e; border: 1px solid #333; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.6); padding: 1.2em 1.4em 1em; max-width: 100%; max-height: 100%; overflow: auto; }
+.pay h2 { margin: 0 0 .6em; color: #8fe39a; font-size: 1.35em; }
+.pay .mode { display: flex; align-items: center; gap: .5em; color: var(--text-dim); font-weight: 600; font-size: .85em; margin-bottom: 1em; }
+.pay .mode button { border: 0; border-radius: 4px; background: #2a2a2a; color: var(--text-dim); font: 700 1em var(--font); padding: .25em 1.1em; cursor: pointer; }
+.pay .mode button.on { background: #555; color: var(--text); }
+.pay .cols { display: flex; gap: 1.5em; align-items: flex-start; }
+.pay .col h3 { margin: 0 0 .6em; font-size: 1.05em; line-height: 1.5; }
+.pay .col.cur h3 { color: var(--hero); }
+.pay table { background: #2a2a2a; border-radius: 4px; padding: .5em .7em; border-spacing: 0; font-size: .85em; min-width: 9.5em; }
+.pay .col.cur table { outline: 2px solid var(--hero); }
+.pay td { padding: .1em 0; white-space: nowrap; }
+.pay td + td { text-align: right; padding-left: 1.5em; }
+.pay .foot { display: flex; justify-content: flex-end; margin-top: 1em; }
+.pay .foot button { border: 0; border-radius: 4px; background: #2a2a2a; color: var(--text); font: 700 .9em var(--font); padding: .5em 1em; cursor: pointer; text-transform: uppercase; }
+.lib-body { flex: 1; display: flex; min-height: 0; }
+.lib-filters { flex: none; width: 19em; padding: .8em 1em; display: flex; flex-direction: column; gap: .9em; overflow-y: auto; }
+.lib-group .lbl { color: var(--text-dim); font-size: .85em; font-weight: 500; margin-bottom: .35em; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--card-active); border-radius: 6px; padding: 3px; }
+.seg.grid { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.seg button { border: 0; background: none; color: var(--text-dim); font: 500 .95em var(--font); padding: .35em .7em; border-radius: 4px; cursor: pointer; }
+.seg button:hover { color: var(--text); }
+.seg button.on { background: var(--sel); color: var(--text); font-weight: 600; }
+.seg button.empty { opacity: .35; }
+.seg button.empty.on { opacity: .6; }
+.lib-main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: .8em 1em .8em 0; }
+.lib-main .cap { display: flex; justify-content: space-between; color: var(--text-dim); font-size: .85em; font-weight: 500; padding: 0 .2em .4em; }
+.lib-table { flex: 1; overflow: auto; border-radius: 4px; }
+.lib-table table { width: 100%; border-collapse: separate; border-spacing: 0 2px; font-variant-numeric: tabular-nums; }
+.lib-table th { position: sticky; top: 0; background: #1e1e1e; text-align: left; font-weight: 700; font-size: .85em; padding: .5em .8em; cursor: pointer; user-select: none; white-space: nowrap; }
+.lib-table th:hover { color: var(--hero); }
+.lib-table td { background: var(--card-active); padding: .55em .8em; font-weight: 600; cursor: pointer; }
+.lib-table td.avg { border-right: 2px solid #1e1e1e; }
+.lib-table tr:hover td { background: var(--sel); }
+.lib-table tr.cur td { background: #4a4a4a; }
+.lib-table td.x { color: var(--text-faint); font-weight: 500; font-size: .8em; }
+.lib-empty { color: var(--text-dim); padding: 2em; text-align: center; }
+@media (max-width: 760px) {
+  .lib-body { flex-direction: column; overflow-y: auto; }
+  .lib-filters { width: auto; }
+  .lib-main { padding: 0 1em 1em; min-height: 60vh; }
+}
+
+.hcard { flex: none; width: 7.5em; height: 8.75em; background: var(--card); border: 2px solid var(--card); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; }
+.hcard.active { border-color: var(--hero); }
+.hcard.future { opacity: .5; }
+.hcard.clickable { cursor: pointer; }
+.hcard.clickable:hover { border-color: var(--hero); }
+.hcard .hd { display: flex; justify-content: space-between; align-items: center; padding: .22em .8em; font-size: .875em; line-height: 1.5; font-weight: 700; text-transform: uppercase; color: var(--text-dim); }
+.hcard.active .hd { color: var(--hero); }
+.hcard .hd .st { font-size: .875em; }
+.hcard .bty { padding: 0 .8em .15em; font-size: .8em; font-weight: 700; color: #f0c04a; white-space: nowrap; }
+.hcard .act { height: 1.25em; line-height: 1.25em; margin: 0 .25em; padding: 0 .45em; border-radius: 4px; font-weight: 500; color: var(--text-dim); white-space: nowrap; cursor: pointer; }
+.hcard.active .act { color: var(--text); background: var(--card-active); margin-bottom: 1px; }
+.hcard .act:hover { color: var(--text); background: var(--sel); }
+.hcard .act.sel { background: var(--sel); color: var(--text); }
+.hcard .act.na { cursor: not-allowed; opacity: .55; }
+.hcard .act.na:hover { background: none; color: var(--text-dim); }
+
+/* ---- body: matrix + side ---- */
+.body { flex: 1; display: flex; gap: 6px; padding: 0 6px 6px; min-height: 0; }
+.left { flex: 0 0 56%; display: flex; flex-direction: column; min-width: 0; }
+.tabs { display: flex; gap: 1.6em; padding: .45em .2em; font-weight: 600; font-size: .9em; color: var(--text-dim); flex: none; }
+.tabs .on { color: var(--text); }
+.matrix { flex: 1; display: grid; grid-template-columns: repeat(13, 1fr); grid-template-rows: repeat(13, 1fr); gap: 1px; background: var(--bg); border: 1px solid var(--bg); border-radius: 6px; overflow: hidden; min-height: 0; }
+.cell { position: relative; background: var(--cell-empty); overflow: hidden; }
+.cell .h { position: absolute; left: .3em; top: .1em; font-size: clamp(10px, 1.05vw, 17px); font-weight: 400; color: var(--text); }
+.cell .ev { position: absolute; right: .35em; bottom: .15em; font-size: clamp(9px, .8vw, 13px); font-weight: 400; color: var(--text); }
+.cell:hover { outline: 2px solid #fff; outline-offset: -2px; z-index: 2; }
+
+.right { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; }
+.ov { padding: .3em 0; display: flex; flex-direction: column; gap: .5em; }
+.stacks { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.stacks .p { background: var(--card); border-radius: 4px; padding: .2em .7em; text-align: center; font-weight: 700; font-size: .8em; line-height: 1.25; color: var(--text); }
+.stacks .p.hero { color: var(--hero); }
+.stacks .p b { display: block; font-weight: 600; color: var(--text-dim); }
+.stacks .p.hero b { color: var(--hero); }
+.subtitle { color: var(--text); font-weight: 600; font-size: .85em; }
+.tiles { display: flex; gap: 4px; }
+.tile { flex: 1; min-width: 0; height: 9.25em; border-radius: 4px; padding: .35em .7em; display: flex; flex-direction: column; justify-content: space-between; color: var(--text); }
+.tile .n { font-size: 1.5em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .b { display: flex; justify-content: space-between; align-items: flex-end; }
+.tile .pc { font-size: 1.5em; font-weight: 500; line-height: 1.2; }
+.tile .cb { font-size: .75em; text-align: right; line-height: 1.15; font-weight: 500; }
+.bar { display: flex; height: .55em; border-radius: 2px; overflow: hidden; background: var(--cell-empty); }
+.hand { background: var(--card); border-radius: 4px; padding: .7em; }
+.hand .t { font-weight: 700; font-size: 1.1em; margin-bottom: .5em; }
+.hand .r { display: flex; align-items: center; gap: .6em; padding: .25em 0; }
+.hand .r .sw { width: .9em; height: .9em; border-radius: 3px; }
+.hand .r .v { margin-left: auto; font-variant-numeric: tabular-nums; }
+.missing { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-dim); padding: 30px; text-align: center; }
+
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .body { flex-direction: column; padding: 0 16px 16px; }
+  .top { padding: 6px 16px; }
+  .left { flex: none; height: calc(100vw - 32px); }
+}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<div class="body">
+  <div class="left">
+    <div class="tabs"><span class="on">стратегия</span></div>
+    <div class="matrix" id="matrix"></div>
+  </div>
+  <div class="right" id="right"></div>
+</div>
+
+<script src="data/preload.js"></script>
+<script>
+"use strict";
+
+const RANKS = "AKQJT98765432";
+const POSITIONS = {
+  2: ["SB", "BB"],
+  3: ["BTN", "SB", "BB"],
+  4: ["CO", "BTN", "SB", "BB"],
+  5: ["HJ", "CO", "BTN", "SB", "BB"],
+  6: ["LJ", "HJ", "CO", "BTN", "SB", "BB"],
+  7: ["UTG1", "LJ", "HJ", "CO", "BTN", "SB", "BB"],
+  8: ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB", "BB"],
+  9: ["UTG", "UTG1", "UTG2", "LJ", "HJ", "CO", "BTN", "SB", "BB"],
+};
+// Wizard's palette, used for actions that don't appear in the matrix (0%).
+const FALLBACK = { Fold: "rgb(59, 128, 155)", Check: "rgb(90, 185, 102)", Call: "rgb(90, 185, 102)", Raise: "rgb(245, 83, 83)", Allin: "rgb(171, 23, 23)" };
+
+const state = { trees: [], treeIdx: 0, line: [] };
+
+// ---------- tree helpers ----------
+
+// Phase names as the Russian UI shows them, so trees captured in the English UI land in the
+// same library filter.
+function phaseRu(p) {
+  const t = p.trim();
+  if (/^final/i.test(t)) return "Финальный стол";
+  let m = /^(\d+)\s*tables?$/i.exec(t);
+  if (m) return `${m[1]} стола`;
+  m = /^(early|mid|late)\s*bubble$/i.exec(t);
+  if (m) return { early: "Ранний", mid: "Мид", late: "Поздний" }[m[1].toLowerCase()] + " bubble";
+  m = /^(10|5)\s*%\s*left$/i.exec(t);
+  if (m) return `осталось ${m[1]}%`;
+  return t;
+}
+// When the history strip couldn't be read: phase from the gametype code, Avg from the stacks.
+const PHASE_BY_CODE = { FT: "Финальный стол", T2: "2 стола", T3: "3 стола", BUBBLEMID: "Поздний bubble", BUBBLE152PT: "Поздний bubble" };
+function avgOfStacks(stacks) {
+  const v = (stacks || "").split("-").map((s) => parseFloat(s) - 0.125).filter((x) => !Number.isNaN(x));
+  return v.length ? String(Math.round(v.reduce((a, b) => a + b, 0) / v.length)) : "?";
+}
+
+function treeInfo(tree) {
+  // "ICM8m200PTFT"; PKO formats may use another prefix before the table size.
+  const m = /(\d+)m(\d+)PT(\w+)$/.exec(tree.gametype) || [];
+  // Formats without "<N>m<field>PT" (heads-up, chipEV): seats = stacks in the URL.
+  const players = Number(m[1]) || (tree.stacks || "").split("-").filter(Boolean).length || 0;
+  const headsUp = !m[1] && players === 2;
+  // ChipEV (non-ICM) multi-way solutions are the early-stage ranges: one solution for every
+  // field size, listed under Classic · 100% left.
+  const chipEv = !/ICM/i.test(tree.gametype) && !headsUp;
+  const positions = POSITIONS[players] || [];
+  const root = tree.nodes.root || Object.values(tree.nodes)[0];
+  const hs = root?.hspots || "";
+  // "МТТ Avg. 50bb ICM PKO 3 стола изменить Modify this solution with AI …" — in the English UI
+  // the button is "Edit" and the phase is English ("2 tables"), see phaseRu().
+  const ctx = /Avg\.\s*([\d.]+)\s*bb\s+(.+?)\s+(?:изменить|edit|change|modify this solution)(?=\s|$)/i.exec(hs);
+  // Stacks as the wizard's cards show them (ante + blinds posted); fall back to the URL's
+  // stacks (e.g. 20.125 → SB 19.5, 40.125 → BB 39).
+  const blind = { SB: 0.5, BB: 1 };
+  const urlStacks = (tree.stacks || "")
+    .split("-")
+    .map((s, i) => String(Math.round((parseFloat(s) - 0.125 - (blind[positions[i]] || 0)) * 10) / 10));
+  const stacks = {};
+  positions.forEach((pos, i) => {
+    const s = new RegExp("(?:^|\\s)" + pos + "\\s+([\\d.]+)(?=\\s|$)").exec(hs);
+    stacks[pos] = s ? s[1] : urlStacks[i] || "?";
+  });
+  return {
+    type: chipEv ? "Classic" : /PKO|KO_/i.test(tree.gametype) ? "PKO" : "Classic",
+    phaseCode: m[3] || "",
+    players,
+    field: Number(m[2]) || null,
+    avg: ctx ? ctx[1] : avgOfStacks(tree.stacks),
+    phase: chipEv ? "100% left" : ctx ? phaseRu(ctx[2].replace(/^ICM\s*(PKO\s*)?/i, "")) : headsUp ? "Финальный стол" : PHASE_BY_CODE[m[3]] || m[3] || "",
+    // Heads-up (MTTHUGeneral) is one solution for every tournament type and field: it is
+    // listed under each of them, in the final table phase.
+    headsUp,
+    chipEv,
+    positions,
+    stacks,
+  };
+}
+
+const keyOf = (line) => (line.length ? line.join("-") : "root");
+const nodeAt = (tree, line) => tree.nodes[keyOf(line)];
+
+function codeOf(action) {
+  if (action === "Fold") return "F";
+  if (action === "Call") return "C";
+  if (action === "Check") return "X";
+  if (action.startsWith("Allin")) return "RAI";
+  const r = /^(?:Raise|Bet) ([\d.]+)$/.exec(action);
+  return r ? "R" + r[1] : action;
+}
+
+const actionKind = (a) => a.split(" ")[0];
+const ORDER = { Fold: 0, Check: 1, Call: 2, Raise: 3, Bet: 3, Allin: 4 };
+
+function cardActions(node) {
+  return [...(node?.legend || [])].sort(
+    (a, b) => ORDER[actionKind(a.action)] - ORDER[actionKind(b.action)] || parseFloat(a.action.split(" ")[1]) - parseFloat(b.action.split(" ")[1])
+  );
+}
+
+// Clicking an action may lead to a node that wasn't captured (e.g. the players between an
+// open and BB). Like the wizard's default, everyone in between folds until a captured node.
+function resolveLine(tree, line, players) {
+  const l = [...line];
+  while (!nodeAt(tree, l) && l.length < players - 1) l.push("F");
+  return nodeAt(tree, l) ? l : line;
+}
+
+// ---------- matrix data ----------
+
+function handAt(r, c) {
+  const a = RANKS[r], b = RANKS[c];
+  if (r === c) return a + b;
+  return r < c ? a + b + "s" : b + a + "o";
+}
+const comboCount = (hand) => (hand.length === 2 ? 6 : hand.endsWith("s") ? 4 : 12);
+
+// A cell is a stack of background layers [color, width%] drawn first-on-top,
+// so each color's visible share is its width minus the previous layer's.
+function segments(layers) {
+  const out = [];
+  let prev = 0;
+  for (const [color, width] of layers || []) {
+    const share = Math.max(0, Math.min(100, width) - prev);
+    if (share > 0.001) out.push({ color, share });
+    prev = Math.max(prev, width);
+  }
+  return out;
+}
+
+// Map matrix colors to legend actions by matching combo-weighted frequencies.
+function colorActions(node) {
+  const totals = {};
+  let all = 0;
+  for (const [hand, layers] of Object.entries(node.cells)) {
+    const n = comboCount(hand);
+    all += n;
+    for (const s of segments(layers)) totals[s.color] = (totals[s.color] || 0) + (n * s.share) / 100;
+  }
+  const colors = Object.keys(totals).map((c) => ({ color: c, pct: (100 * totals[c]) / all }));
+  const legend = (node.legend || []).map((l) => ({ ...l }));
+  const pairs = [];
+  colors.forEach((c, ci) => legend.forEach((l, li) => pairs.push({ ci, li, d: Math.abs(c.pct - l.pct) })));
+  pairs.sort((a, b) => a.d - b.d);
+  const usedC = new Set(), usedL = new Set(), byColor = {};
+  for (const p of pairs) {
+    if (usedC.has(p.ci) || usedL.has(p.li)) continue;
+    usedC.add(p.ci);
+    usedL.add(p.li);
+    byColor[colors[p.ci].color] = legend[p.li].action;
+    legend[p.li].color = colors[p.ci].color;
+  }
+  for (const l of legend) l.color ||= FALLBACK[actionKind(l.action)] || "#555";
+  return { byColor, legend };
+}
+
+// ---------- rendering ----------
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const fmt = (n) => (Math.round(n * 10) / 10).toString();
+
+function render() {
+  const tree = state.trees[state.treeIdx];
+  if (!tree) {
+    renderTop(null, null);
+    document.getElementById("matrix").innerHTML = "";
+    document.getElementById("right").innerHTML = `<div class="missing">Нет данных. Нажми «папка» и выбери папку GTOW_capture.</div>`;
+    return;
+  }
+  const info = treeInfo(tree);
+  const node = nodeAt(tree, state.line);
+  renderTop(tree, info);
+  renderMatrix(node);
+  renderRight(tree, info, node);
+}
+
+// PKO bounty of a seat: "$175 (~9.94bb)", or whichever part was captured.
+function bountyHtml(tree, pos) {
+  const b = tree?.bounties?.[pos];
+  if (!b) return "";
+  const usd = b.usd != null ? "$" + b.usd.toLocaleString("en-US") : "";
+  const bb = b.bb != null ? "~" + b.bb + "bb" : "";
+  return `<div class="bty">${esc(usd && bb ? `${usd} (${bb})` : usd || bb)}</div>`;
+}
+
+function renderTop(tree, info) {
+  const top = document.getElementById("top");
+  let html = `<div class="ctx">
+    ${tree ? `<div class="row1"><div class="avg">MTT Avg. ${esc(info.avg)}<small>bb</small></div>${tree.bubble ? `<button class="bf-btn" id="bfBtn" title="Фактор бабла">BF</button>` : ""}</div>
+    <div class="meta">${/ICM/i.test(tree.gametype) ? "ICM" : "ChipEV"}${info.type === "PKO" ? " PKO" : ""}</div><div class="meta">${esc(info.phase)}</div>
+    <div class="meta">${info.players} игроков · ${info.headsUp || info.chipEv ? "любое поле" : info.field ?? "?"}</div>` : ""}
+    <div class="ctx-btns">${tree ? `<button class="lib-btn" id="libBtn">изменить</button><button class="lib-btn" id="payBtn" title="Выплаты">$</button>` : ""}
+    <label title="Загрузить все файлы из папки GTOW_capture">папка<input type="file" id="fileIn" webkitdirectory multiple></label></div>
+  </div>`;
+
+  const d = state.line.length;
+  // Line that puts seat k on the move: earlier seats keep their actions, or fold if
+  // they haven't acted yet (the wizard does the same when you click a later seat).
+  const pathTo = (k) => (k <= d ? state.line.slice(0, k) : [...state.line, ...Array(k - d).fill("F")]);
+  if (tree) {
+    // One card per decision: a seat per position, plus — heads-up — SB again when the line
+    // has gone past BB (SB facing BB's raise).
+    const nCards = Math.max(info.positions.length, nodeAt(tree, state.line) ? d + 1 : d);
+    const seats = Array.from({ length: nCards }, (_, k) => info.positions[k % info.positions.length]);
+    seats.forEach((pos, k) => {
+      const prefix = pathTo(k);
+      const node = nodeAt(tree, prefix);
+      const cls = k === d ? "active" : k > d ? "future" : "";
+      const sel = k < d ? state.line[k] : null;
+      let acts;
+      if (node) {
+        acts = cardActions(node)
+          .map((a) => {
+            let code = codeOf(a.action);
+            // All-in is "RAI" in some trees (bubble) and "R<stack>" in others (final table):
+            // use whichever this tree actually has.
+            if (code === "RAI") {
+              const alt = "R" + a.action.split(" ")[1];
+              const has = (c) => !!nodeAt(tree, resolveLine(tree, [...prefix, c], info.players));
+              if (!has("RAI") && has(alt)) code = alt;
+            }
+            const reachable = (!!nodeAt(tree, resolveLine(tree, [...prefix, code], info.players)) || code === "F");
+            return `<div class="act${code === sel ? " sel" : ""}${reachable ? "" : " na"}" data-k="${k}" data-code="${code}">${esc(a.action)}</div>`;
+          })
+          .join("");
+      } else if (k < d) {
+        // Passed-through seat that wasn't captured (folded on the way to BB).
+        acts = `<div class="act sel na">${sel === "F" ? "Fold" : esc(sel)}</div>`;
+      } else {
+        acts = "";
+      }
+      html += `<div class="hcard ${cls}${node && k !== d ? " clickable" : ""}" data-k="${k}"><div class="hd"><span>${pos}</span><span class="st">${esc(info.stacks[pos])}</span></div>${bountyHtml(tree, pos)}${acts}</div>`;
+    });
+  }
+  top.innerHTML = html;
+
+  document.getElementById("libBtn")?.addEventListener("click", openLibrary);
+  document.getElementById("fileIn").addEventListener("change", loadFiles);
+  document.getElementById("bfBtn")?.addEventListener("click", () => openBubble(tree));
+  document.getElementById("payBtn")?.addEventListener("click", () => openPayouts(info));
+  top.querySelectorAll(".act[data-code]:not(.na)").forEach((el) =>
+    el.addEventListener("click", () => {
+      const k = Number(el.dataset.k);
+      state.line = resolveLine(tree, [...pathTo(k), el.dataset.code], info.players);
+      render();
+    })
+  );
+  top.querySelectorAll(".hcard.clickable").forEach((card) =>
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".act")) return;
+      state.line = pathTo(Number(card.dataset.k));
+      render();
+    })
+  );
+}
+
+let hoverHandler = null;
+
+function renderMatrix(node) {
+  const el = document.getElementById("matrix");
+  let html = "";
+  for (let r = 0; r < 13; r++) {
+    for (let c = 0; c < 13; c++) {
+      const hand = handAt(r, c);
+      let bg = "var(--empty)";
+      if (node) {
+        let pos = 0;
+        const stops = segments(node.cells[hand]).map((s) => {
+          const from = pos;
+          pos += s.share;
+          return `${s.color} ${from}% ${pos}%`;
+        });
+        if (stops.length) bg = `linear-gradient(to right, ${stops.join(", ")})`;
+      }
+      html += `<div class="cell" data-hand="${hand}" style="background:${bg}"><span class="h">${hand}</span>${node?.ev && hand in node.ev ? `<span class="ev">${node.ev[hand]}</span>` : ""}</div>`;
+    }
+  }
+  el.innerHTML = html;
+}
+
+function renderRight(tree, info, node) {
+  const right = document.getElementById("right");
+  const hero = info.positions[state.line.length];
+  const stacksRow = info.positions
+    .map((p) => `<div class="p${p === hero ? " hero" : ""}">${p}<b>${esc(info.stacks[p])}</b></div>`)
+    .join("");
+  if (!node) {
+    right.innerHTML = `<div class="ov"><div class="stacks">${stacksRow}</div></div><div class="missing">Этот узел не собран</div>`;
+    return;
+  }
+  const { byColor, legend } = colorActions(node);
+  const ordered = cardActions({ legend }).reverse(); // wizard shows the most aggressive first
+  right.innerHTML = `<div class="ov">
+      <div class="stacks">${stacksRow}</div>
+      <div class="subtitle">Действия · ${hero}</div>
+      <div class="tiles">${ordered
+        .map(
+          (a) => `<div class="tile" style="background:${a.color}">
+            <div class="n">${esc(a.action)}</div>
+            <div class="b"><span class="pc">${fmt(a.pct)}%</span><span class="cb">${fmt(a.combos)}<br>combos</span></div></div>`
+        )
+        .join("")}</div>
+      <div class="bar">${ordered.map((a) => `<span style="width:${a.pct}%;background:${a.color}"></span>`).join("")}</div>
+      <div class="hand" id="hand"><div class="t">Наведи на руку</div></div>
+    </div>`;
+
+  const matrix = document.getElementById("matrix");
+  if (hoverHandler) matrix.removeEventListener("mouseover", hoverHandler);
+  hoverHandler = (e) => {
+    const cell = e.target.closest(".cell");
+    if (!cell) return;
+    const hand = cell.dataset.hand;
+    const segs = segments(node.cells[hand]);
+    document.getElementById("hand").innerHTML =
+      `<div class="t">${hand}${node.ev && hand in node.ev ? ` <span style="font-weight:500;color:var(--text-dim)">EV ${node.ev[hand]}</span>` : ""}</div>` +
+      (segs.length
+        ? segs
+            .map((s) => `<div class="r"><span class="sw" style="background:${s.color}"></span>${esc(byColor[s.color] || "?")}<span class="v">${fmt(s.share)}%</span></div>`)
+            .join("")
+        : "—");
+  };
+  matrix.addEventListener("mouseover", hoverHandler);
+}
+
+// ---------- loading ----------
+
+function addTrees(list) {
+  for (const t of list) {
+    if (!t || !t.gametype || !t.nodes) continue;
+    const i = state.trees.findIndex((x) => x.gametype === t.gametype && x.stacks === t.stacks);
+    if (i >= 0) state.trees[i] = t;
+    else state.trees.push(t);
+  }
+}
+
+// Loads every capture file of the chosen folder (service files like _bubble_debug.txt are skipped).
+async function loadFiles(e) {
+  const cur = state.trees[state.treeIdx];
+  const failed = [];
+  for (const f of e.target.files) {
+    if (!f.name.endsWith(".json") || f.name.startsWith("_")) continue;
+    try {
+      addTrees([JSON.parse(await f.text())]);
+    } catch (err) {
+      failed.push(f.name);
+    }
+  }
+  if (failed.length) alert("Не удалось прочитать:\n" + failed.join("\n"));
+  const keep = cur ? state.trees.indexOf(cur) : -1;
+  state.treeIdx = keep >= 0 ? keep : 0;
+  state.line = [];
+  e.target.value = "";
+  render();
+  if (state.trees.length > 1) openLibrary();
+}
+
+// ---------- solutions library ----------
+// Same layout as the wizard's "Библиотека решений": filters on the left, the stacks table of
+// the matching lineups on the right. Only values present in the loaded files are offered,
+// so new tournament types, fields, phases and table sizes show up as soon as they're captured.
+
+// Wizard's phase order; unknown phases go after these, in the order they were loaded.
+const PHASE_ORDER = ["100% left", "75% left", "50% left", "37% left", "25% left", "Ранний bubble", "Мид bubble",
+  "Поздний bubble", "осталось 10%", "осталось 5%", "3 стола", "2 стола", "Финальный стол"];
+
+const lib = { type: null, field: null, phase: null, players: null };
+
+function libOpen() { return !!document.querySelector(".lib-overlay"); }
+
+function openLibrary() {
+  if (libOpen()) return;
+  const cur = state.trees[state.treeIdx];
+  if (cur) {
+    const ci = treeInfo(cur);
+    // Heads-up has no type/field of its own: keep the ones chosen before.
+    Object.assign(lib, ci.headsUp ? { phase: ci.phase, players: ci.players } : ci.chipEv ? { type: ci.type, phase: ci.phase, players: ci.players } : { type: ci.type, field: ci.field, phase: ci.phase, players: ci.players });
+  }
+  const overlay = document.createElement("div");
+  overlay.className = "lib-overlay";
+  overlay.innerHTML = `<div class="lib" role="dialog" aria-label="Библиотека решений">
+      <div class="lib-head"><span class="t">Библиотека решений</span><button aria-label="Закрыть">&times;</button></div>
+      <div class="lib-body"><div class="lib-filters" id="libFilters"></div><div class="lib-main" id="libMain"></div></div>
+    </div>`;
+  const close = () => {
+    overlay.remove();
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => e.key === "Escape" && close();
+  overlay.addEventListener("click", (e) => e.target === overlay && close());
+  overlay.querySelector(".lib-head button").addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(overlay);
+  renderLibrary(close);
+}
+
+function renderLibrary(close) {
+  const all = state.trees.map((t, i) => ({ i, t, info: treeInfo(t) }));
+  const uniq = (arr) => [...new Set(arr)];
+  const pick = (opts, val) => (opts.includes(val) ? val : opts[0]);
+
+  // Every filter always shows all its options, like the wizard (players 2–9, all phases);
+  // options with nothing captured under the other current filters are dimmed but clickable.
+  const rank = (p) => (PHASE_ORDER.includes(p) ? PHASE_ORDER.indexOf(p) : 100);
+  const types = uniq(["Classic", "PKO", ...all.map((x) => x.info.type)]);
+  const fields = uniq([1000, 200, ...all.map((x) => x.info.field)]).filter(Boolean).sort((a, b) => b - a);
+  const phases = uniq([...PHASE_ORDER, ...all.map((x) => x.info.phase)]).sort((a, b) => rank(a) - rank(b));
+  const players = [2, 3, 4, 5, 6, 7, 8, 9];
+  // First open: start on the current tree's category (or the first captured one).
+  const start = all[state.treeIdx]?.info || all[0]?.info || {};
+  for (const k of ["type", "field", "phase", "players"]) if (lib[k] == null) lib[k] = start[k];
+  if (lib.type == null) lib.type = "Classic";
+  if (lib.field == null) lib.field = fields[0];
+
+  const match = (x, over = {}) =>
+    ["type", "field", "phase", "players"].every(
+      (k) => (x.info.headsUp && (k === "type" || k === "field")) || (x.info.chipEv && k === "field") || x.info[k] === (k in over ? over[k] : lib[k])
+    );
+  const count = (key, v) => all.filter((x) => match(x, { [key]: v })).length;
+  const rows = all.filter((x) => match(x));
+
+  const seg = (key, opts, label, grid) =>
+    `<div class="lib-group"><div class="lbl">${label}</div><div class="seg${grid ? " grid" : ""}">${opts
+      .map((o) => {
+        const n = count(key, o);
+        const cls = [o === lib[key] ? "on" : "", n ? "" : "empty"].filter(Boolean).join(" ");
+        const text = key === "field" ? o + " игроков" : o;
+        return `<button data-k="${key}" data-v="${esc(o)}" class="${cls}" title="${n} собрано">${esc(text)}</button>`;
+      })
+      .join("")}</div></div>`;
+  document.getElementById("libFilters").innerHTML =
+    seg("type", types, "Тип турнира") +
+    seg("field", fields, "Турнирные игроки") +
+    seg("phase", phases, "Фаза турнира", true) +
+    seg("players", players, "Игроки");
+  document.querySelectorAll("#libFilters button").forEach((b) =>
+    b.addEventListener("click", () => {
+      const k = b.dataset.k;
+      lib[k] = k === "field" || k === "players" ? Number(b.dataset.v) : b.dataset.v;
+      renderLibrary(close);
+    })
+  );
+
+  const positions = POSITIONS[lib.players] || [];
+  const main = document.getElementById("libMain");
+  if (!rows.length) {
+    main.innerHTML = `<div class="lib-empty">Нет собранных ситуаций</div>`;
+    return;
+  }
+  // Raw stacks from the URL, like the wizard's table (35.125 → 35).
+  const rawStacks = (t) => (t.stacks || "").split("-").map((s) => Math.floor(parseFloat(s)));
+  // Click a column header to sort by it; a second click flips the direction.
+  const sortVal = ({ t, info }, col) => {
+    if (col === "avg") return parseFloat(info.avg) || 0;
+    if (col === "nodes") return Object.keys(t.nodes).length;
+    return rawStacks(t)[col] ?? 0;
+  };
+  if (lib.sort) {
+    const { col, dir } = lib.sort;
+    rows.sort((a, b) => (sortVal(a, col) - sortVal(b, col)) * dir);
+  }
+  const arrow = (col) => (lib.sort?.col === col ? (lib.sort.dir > 0 ? " ▲" : " ▼") : "");
+  main.innerHTML = `<div class="cap"><span>Стеки</span><span>${rows.length} ситуаций</span></div>
+    <div class="lib-table"><table>
+      <thead><tr><th data-sort="avg">Avg.${arrow("avg")}</th>${positions
+        .map((p, k) => `<th data-sort="${k}">${p}${arrow(k)}</th>`)
+        .join("")}<th data-sort="nodes">узлы${arrow("nodes")}</th></tr></thead>
+      <tbody>${rows
+        .map(({ i, t, info }) => {
+          const st = rawStacks(t);
+          const extras = [t.bubble ? "BF" : "", `${Object.keys(t.nodes).length} узл.`].filter(Boolean).join(" · ");
+          return `<tr data-i="${i}" class="${i === state.treeIdx ? "cur" : ""}"><td class="avg">${esc(info.avg)}</td>${positions
+            .map((_, k) => `<td>${st[k] ?? "?"}</td>`)
+            .join("")}<td class="x">${extras}</td></tr>`;
+        })
+        .join("")}</tbody>
+    </table></div>`;
+  main.querySelectorAll("th[data-sort]").forEach((th) =>
+    th.addEventListener("click", () => {
+      const col = th.dataset.sort === "avg" || th.dataset.sort === "nodes" ? th.dataset.sort : Number(th.dataset.sort);
+      // Stacks start high-to-low on the first click, like the wizard's table.
+      lib.sort = lib.sort?.col === col ? { col, dir: -lib.sort.dir } : { col, dir: -1 };
+      renderLibrary(close);
+    })
+  );
+  main.querySelectorAll("tbody tr").forEach((tr) =>
+    tr.addEventListener("click", () => {
+      state.treeIdx = Number(tr.dataset.i);
+      state.line = [];
+      close();
+      render();
+    })
+  );
+}
+
+// ---------- payouts ----------
+// The wizard's payout structures (dialog "Выплаты"), copied from it: [from, to, $].
+// % = $ / prize pool; the wizard shows PKO 1000 with 3 decimals, the others with 2.
+const PAYOUTS = [
+  { type: "Classic", field: 1000, title: "MTT", pool: 200000, digits: 2, rows: [
+    [1, 1, 30380], [2, 2, 21920], [3, 3, 15880], [4, 4, 11520], [5, 5, 8340], [6, 6, 6120], [7, 7, 4480],
+    [8, 8, 3280], [9, 9, 2780], [10, 10, 2040], [11, 11, 1900], [12, 13, 1640], [14, 14, 1540], [15, 17, 1400],
+    [18, 21, 1200], [22, 23, 1100], [24, 25, 1020], [26, 33, 920], [34, 35, 880], [36, 41, 820], [42, 53, 760],
+    [54, 57, 700], [58, 73, 660], [74, 77, 620], [78, 89, 580], [90, 101, 540], [102, 116, 460], [117, 125, 440],
+    [126, 150, 400]] },
+  { type: "Classic", field: 200, title: "MTT", pool: 40000, digits: 2, rows: [
+    [1, 1, 7656], [2, 2, 5668], [3, 3, 4196], [4, 4, 3204], [5, 5, 2456], [6, 6, 1924], [7, 7, 1484], [8, 8, 1140],
+    [9, 9, 888], [10, 11, 748], [12, 13, 676], [14, 17, 596], [18, 23, 512], [24, 30, 440]] },
+  { type: "PKO", field: 200, title: "PKO", pool: 20000, digits: 2, rows: [
+    [1, 2, 3226], [3, 3, 2224], [4, 4, 1676], [5, 5, 1264], [6, 6, 952], [7, 7, 718], [8, 8, 542], [9, 9, 442],
+    [10, 11, 360], [12, 13, 326], [14, 17, 292], [18, 23, 266], [24, 30, 228]] },
+  { type: "PKO", field: 1000, title: "PKO", pool: 100000, digits: 3, rows: [
+    [1, 1, 11280], [2, 2, 11275], [3, 3, 7615], [4, 4, 5700], [5, 5, 4325], [6, 6, 3260], [7, 7, 2475], [8, 8, 1915],
+    [9, 9, 1455], [10, 11, 1090], [12, 13, 1005], [14, 17, 810], [18, 21, 635], [22, 25, 580], [26, 26, 525],
+    [27, 33, 485], [34, 41, 445], [42, 44, 410], [45, 57, 385], [58, 71, 350], [72, 73, 330], [74, 89, 305],
+    [90, 98, 275], [99, 121, 260], [122, 150, 200]] },
+];
+let payMode = "%";
+
+function openPayouts(info) {
+  const overlay = document.createElement("div");
+  overlay.className = "lib-overlay";
+  const close = () => {
+    overlay.remove();
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => e.key === "Escape" && close();
+  const draw = () => {
+    const cell = (p, usd) =>
+      payMode === "$" ? "$" + usd.toLocaleString("en-US") : ((100 * usd) / p.pool).toFixed(p.digits) + "%";
+    overlay.innerHTML = `<div class="pay" role="dialog" aria-label="Выплаты">
+      <h2>Выплаты</h2>
+      <div class="mode">Показать выплаты в: ${["%", "$"].map((m) => `<button data-m="${m}" class="${m === payMode ? "on" : ""}">${m}</button>`).join("")}</div>
+      <div class="cols">${PAYOUTS.map((p) => {
+        // The current lineup's structure is outlined (heads-up has none of its own).
+        const cur = info && !info.headsUp && !info.chipEv && info.type === p.type && info.field === p.field;
+        return `<div class="col${cur ? " cur" : ""}"><h3>${p.title}<br>${p.field} players</h3><table>${p.rows
+          .map(([a, b, usd]) => `<tr><td>${a === b ? a : `${a}-${b}`}.</td><td>${cell(p, usd)}</td></tr>`)
+          .join("")}</table></div>`;
+      }).join("")}</div>
+      <div class="foot"><button class="close">Закрыть</button></div>
+    </div>`;
+    overlay.querySelectorAll(".mode button").forEach((b) => b.addEventListener("click", () => { payMode = b.dataset.m; draw(); }));
+    overlay.querySelector(".foot .close").addEventListener("click", close);
+  };
+  overlay.addEventListener("click", (e) => e.target === overlay && close());
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(overlay);
+  draw();
+}
+
+// ---------- bubble factors ----------
+
+// Wizard's scale: low factors yellow, mid orange, high red.
+function bfColor(bf) {
+  const stops = [[1.0, [196, 178, 76]], [1.4, [240, 152, 64]], [1.85, [234, 72, 72]]];
+  if (bf <= stops[0][0]) return `rgb(${stops[0][1]})`;
+  for (let i = 1; i < stops.length; i++) {
+    const [x1, c1] = stops[i], [x0, c0] = stops[i - 1];
+    if (bf <= x1) {
+      const t = (bf - x0) / (x1 - x0);
+      return `rgb(${c0.map((v, j) => Math.round(v + (c1[j] - v) * t)).join(",")})`;
+    }
+  }
+  return `rgb(${stops[stops.length - 1][1]})`;
+}
+
+function openBubble(tree) {
+  const b = tree.bubble;
+  if (!b) return;
+  const head = b.players.map((p) => `<th>${p.pos}<b>${p.stack}</b></th>`).join("");
+  const rows = b.players
+    .map((r) => {
+      const cells = b.players
+        .map((c) => {
+          if (c.pos === r.pos) return `<td class="self"></td>`;
+          const v = b.table[r.pos]?.[c.pos];
+          if (!v) return `<td class="self"></td>`;
+          return `<td style="background:${bfColor(v.bf)}"><span class="r">${v.risk >= 0 ? "+" : ""}${v.risk}%</span><span class="f">${v.bf}</span></td>`;
+        })
+        .join("");
+      return `<tr><th>${r.pos}<b>${r.stack}</b></th>${cells}</tr>`;
+    })
+    .join("");
+  const overlay = document.createElement("div");
+  overlay.className = "bf-overlay";
+  overlay.innerHTML = `<div class="bf-dialog">
+      <div class="bf-head"><span>Фактор бабла</span><button aria-label="Закрыть">&times;</button></div>
+      <table class="bf-table"><tr><th></th>${head}</tr>${rows}</table>
+      <div class="bf-note">Строка — игрок, столбец — оппонент: надбавка к риску и бабл-фактор.</div>
+    </div>`;
+  const close = () => overlay.remove();
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+  overlay.querySelector(".bf-head button").addEventListener("click", close);
+  document.addEventListener("keydown", function esc(e) {
+    if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); }
+  });
+  document.body.appendChild(overlay);
+}
+
+addTrees(window.GTOW_PRELOAD || []);
+render();
+</script>
+</body>
+</html>

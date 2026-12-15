@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charter</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #14171c;
+  --bg-panel: #1b1f26;
+  --bg-panel-2: #21262e;
+  --bg-hover: #2a303a;
+  --border: #313945;
+  --text: #e6e9ef;
+  --text-dim: #9aa4b2;
+  --text-faint: #6b7383;
+  --accent: #3ecf6e;
+  --accent-dim: #1f6b3d;
+  --red: #d9534f;
+  --blue: #4f9bd9;
+  --font: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 14px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+.topbar {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 8px 10px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.row .label {
+  color: var(--text-faint);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  min-width: 60px;
+}
+
+.pill {
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--text);
+  position: relative;
+  white-space: nowrap;
+}
+.pill:hover { background: var(--bg-hover); }
+.pill.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pill.has-chart::after {
+  content: "";
+  position: absolute;
+  right: 4px; top: 4px;
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.pill.active.has-chart::after { background: #fff; }
+.pill.empty {
+  color: var(--text-faint);
+  background: transparent;
+  border-color: #272c35;
+}
+.pill.empty:hover { background: var(--bg-panel-2); color: var(--text-dim); }
+.pill.active.empty {
+  color: #fff;
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.stack-row .pill {
+  min-width: 46px;
+  text-align: center;
+  font-weight: 600;
+}
+.stack-row .pill .kh {
+  display: block;
+  font-size: 9px;
+  color: var(--text-faint);
+  font-weight: 400;
+  margin-top: -2px;
+}
+.pill.active .kh { color: rgba(255,255,255,0.6); }
+
+.main {
+  flex: 1; position: relative; overflow: hidden;
+  background: #0d1015;
+  display: flex;
+}
+
+.pane {
+  flex: 1 1 0;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+.pane:last-child { border-right: none; }
+.pane.focused { box-shadow: inset 0 0 0 2px var(--accent-dim); }
+
+.pane-label {
+  position: absolute;
+  top: 8px; left: 50%; transform: translateX(-50%);
+  background: rgba(20,23,28,0.85);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+  z-index: 5;
+  pointer-events: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pane.focused .pane-label { color: var(--accent); border-color: var(--accent); }
+
+.viewport {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+.viewport.dragging { cursor: grabbing; }
+.viewport img {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform-origin: center center;
+  max-width: none;
+  pointer-events: none;
+  image-rendering: -webkit-optimize-contrast;
+}
+.viewport img.hidden { display: none; }
+
+.dropzone {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-dim);
+  font-size: 15px;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
+.dropzone.active {
+  background: rgba(62, 207, 110, 0.08);
+  border: 2px dashed var(--accent);
+}
+
+.hint {
+  position: absolute;
+  bottom: 8px; right: 12px;
+  color: var(--text-faint);
+  font-size: 11px;
+  background: rgba(20,23,28,0.7);
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.breadcrumb {
+  position: absolute;
+  top: 8px; left: 12px;
+  background: rgba(20,23,28,0.8);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.breadcrumb .sep { color: var(--text-faint); margin: 0 6px; }
+.breadcrumb .stack { color: var(--accent); font-weight: 600; }
+
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: var(--text);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 100;
+}
+.toast.show { opacity: 1; }
+.toast.err { border-color: var(--red); color: var(--red); }
+
+.fs-gate {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+}
+.fs-gate-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px 32px;
+  max-width: 460px;
+  text-align: center;
+}
+.fs-gate-box h2 { margin-top: 0; }
+.fs-gate button {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 8px 20px;
+  font-size: 14px;
+  margin: 8px 4px 0;
+}
+.fs-gate button.secondary {
+  background: var(--bg-hover);
+  border-color: var(--border);
+}
+.fs-gate-err { color: var(--red); min-height: 20px; }
+
+.nav-link {
+  position: absolute;
+  top: 8px; right: 12px;
+  color: var(--text-dim);
+  font-size: 12px;
+  text-decoration: none;
+  padding: 4px 10px;
+  background: rgba(20,23,28,0.8);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.nav-link:hover { color: var(--text); background: var(--bg-hover); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="row format-row">
+      <span class="label">Формат</span>
+      <div id="formatRow" style="display:flex;gap:6px;"></div>
+      <div style="flex:1"></div>
+      <a href="index.html" class="nav-link" style="position:static;">← к основному</a>
+    </div>
+    <div class="row phase-row">
+      <span class="label">Фаза</span>
+      <div id="phaseRow" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+    <div class="row pos-row">
+      <span class="label">Позиция</span>
+      <div id="positionRow" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+    <div class="row stack-row">
+      <span class="label">Стек, BB</span>
+      <div id="stackRow" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <div class="main" id="main">
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div class="hint">
+      ←/→ стек · ↑/↓ позиция · Shift+←/→ фаза · F формат · Ctrl+V вставить · Del удалить · 0 сброс
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+const STACKS = [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const POSITIONS = ["UTG", "UTG1", "LJ", "HJ", "CO", "BTN", "SB"];
+const FORMATS = [
+  { id: "freezeout", label: "Freezeout" },
+  { id: "pko",       label: "PKO" },
+];
+const DEFAULT_PHASES = [
+  { id: "100left", label: "100% left" },
+  { id: "75left",  label: "75% left" },
+  { id: "50left",  label: "50% left" },
+  { id: "25left",  label: "25% left" },
+  { id: "15left",  label: "Бабл" },
+  { id: "10left",  label: "осталось 10%" },
+  { id: "5left",   label: "осталось 5%" },
+  { id: "3tables", label: "3 стола" },
+  { id: "2tables", label: "2 стола" },
+  { id: "final_table", label: "Финальный стол" },
+];
+
+const state = {
+  phases: DEFAULT_PHASES.slice(),
+  format: "freezeout",
+  phase: "50left",
+  position: "BTN",
+  stack: 10,
+  index: {},          // key -> { file, width, height, updated_at }
+  imageUrls: new Map(),
+  panes: [],          // Pane[]
+  focused: null,      // currently focused Pane
+};
+
+const SB_SIDES = [
+  { id: "covered", label: "Нас покрывают" },
+  { id: "cover",   label: "Мы покрываем"  },
+];
+
+const fs = { dir: null, rangesDir: null };
+
+function chartKey(fmt, phase, pos, stack, side) {
+  const base = `${fmt}_${phase}_${pos.toLowerCase()}_${stack}bb`;
+  return side ? `${base}_${side}` : base;
+}
+
+function currentKeys() {
+  if (state.position === "SB") {
+    return SB_SIDES.map(s => ({ side: s.id, label: s.label, key: chartKey(state.format, state.phase, "SB", state.stack, s.id) }));
+  }
+  return [{ side: null, label: null, key: chartKey(state.format, state.phase, state.position, state.stack) }];
+}
+
+function slotExistsForStack(fmt, phase, pos, stack) {
+  if (pos === "SB") return SB_SIDES.some(s => state.index[chartKey(fmt, phase, pos, stack, s.id)]);
+  return !!state.index[chartKey(fmt, phase, pos, stack)];
+}
+
+// ---- toast ----
+let toastTimer = null;
+function toast(msg, isErr = false) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.toggle("err", isErr);
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+// ---- IndexedDB handle store (shared key with the main page) ----
+const handleStore = {
+  open() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open("mtt_interface", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("handles");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  },
+  async get() {
+    try {
+      const db = await this.open();
+      return await new Promise((resolve) => {
+        const req = db.transaction("handles").objectStore("handles").get("data");
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch { return null; }
+  },
+  async set(h) {
+    const db = await this.open();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("handles", "readwrite");
+      tx.objectStore("handles").put(h, "data");
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  },
+};
+
+function pngDimensions(buf) {
+  const b = new Uint8Array(buf);
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (b.length < 24 || sig.some((v, i) => b[i] !== v)) return null;
+  if (String.fromCharCode(b[12], b[13], b[14], b[15]) !== "IHDR") return null;
+  const dv = new DataView(buf);
+  return { width: dv.getUint32(16), height: dv.getUint32(20) };
+}
+
+async function readJson(dir, name, fb) {
+  try {
+    const fh = await dir.getFileHandle(name);
+    const t = await (await fh.getFile()).text();
+    return t.trim() ? JSON.parse(t) : fb;
+  } catch (e) {
+    if (e.name === "NotFoundError") return fb;
+    throw e;
+  }
+}
+
+async function writeFile(dir, name, data) {
+  const fh = await dir.getFileHandle(name, { create: true });
+  const w = await fh.createWritable();
+  await w.write(data);
+  await w.close();
+}
+
+async function loadPhasesFromConfig() {
+  const cfg = await readJson(fs.dir, "config.json", null);
+  if (cfg && Array.isArray(cfg.phases) && cfg.phases.length) {
+    state.phases = cfg.phases;
+  }
+}
+
+async function scanIndex() {
+  const idx = {};
+  for await (const [name, h] of fs.rangesDir.entries()) {
+    if (h.kind !== "file" || !name.endsWith(".png")) continue;
+    const key = name.slice(0, -4);
+    const file = await h.getFile();
+    const dims = pngDimensions(await file.slice(0, 24).arrayBuffer());
+    if (!dims) continue;
+    idx[key] = {
+      file: name,
+      width: dims.width,
+      height: dims.height,
+      updated_at: new Date(file.lastModified).toISOString(),
+    };
+  }
+  state.index = idx;
+}
+
+async function urlFor(key) {
+  const entry = state.index[key];
+  if (!entry) return null;
+  const cached = state.imageUrls.get(key);
+  if (cached && cached.stamp === entry.updated_at) return cached.url;
+  const fh = await fs.rangesDir.getFileHandle(entry.file);
+  const url = URL.createObjectURL(await fh.getFile());
+  if (cached) URL.revokeObjectURL(cached.url);
+  state.imageUrls.set(key, { stamp: entry.updated_at, url });
+  return url;
+}
+
+async function saveChart(key, blob) {
+  const buf = await blob.arrayBuffer();
+  const dims = pngDimensions(buf);
+  if (!dims) throw new Error("Нужен PNG");
+  await writeFile(fs.rangesDir, key + ".png", buf);
+  state.index[key] = {
+    file: key + ".png",
+    width: dims.width,
+    height: dims.height,
+    updated_at: new Date().toISOString(),
+  };
+  const c = state.imageUrls.get(key);
+  if (c) { URL.revokeObjectURL(c.url); state.imageUrls.delete(key); }
+}
+
+async function deleteChart(key) {
+  const entry = state.index[key];
+  if (!entry) return;
+  try { await fs.rangesDir.removeEntry(entry.file); } catch {}
+  delete state.index[key];
+  const c = state.imageUrls.get(key);
+  if (c) { URL.revokeObjectURL(c.url); state.imageUrls.delete(key); }
+}
+
+// ---- FS gate ----
+async function useDataDir(dir) {
+  fs.dir = dir;
+  fs.rangesDir = await dir.getDirectoryHandle("ranges", { create: true });
+}
+
+async function connectDataDir() {
+  if (!window.showDirectoryPicker) {
+    document.body.innerHTML =
+      '<div class="fs-gate"><div class="fs-gate-box"><h2>Браузер не поддерживается</h2>' +
+      "<p>Открой ranges.html в Chrome или Edge.</p></div></div>";
+    return new Promise(() => {});
+  }
+  const saved = await handleStore.get();
+  if (saved && (await saved.queryPermission({ mode: "readwrite" })) === "granted") {
+    await useDataDir(saved);
+    return;
+  }
+  const gate = document.createElement("div");
+  gate.className = "fs-gate";
+  const text = saved
+    ? `Разреши доступ к папке <b>${saved.name}</b>, чтобы продолжить.`
+    : "Выбери папку <b>data</b> рядом с ranges.html.";
+  gate.innerHTML = `
+    <div class="fs-gate-box">
+      <h2>Папка с данными</h2>
+      <p>${text}</p>
+      <div>
+        ${saved ? '<button id="fsResume">Продолжить</button>' : ""}
+        <button id="fsPick" class="${saved ? "secondary" : ""}">Выбрать папку…</button>
+      </div>
+      <p class="fs-gate-err" id="fsErr"></p>
+    </div>`;
+  document.body.appendChild(gate);
+  const showErr = (m) => (gate.querySelector("#fsErr").textContent = m);
+  return new Promise((resolve) => {
+    const finish = async (dir) => {
+      await useDataDir(dir);
+      await handleStore.set(dir);
+      gate.remove();
+      resolve();
+    };
+    if (saved) gate.querySelector("#fsResume").onclick = async () => {
+      try {
+        if ((await saved.requestPermission({ mode: "readwrite" })) === "granted") await finish(saved);
+        else showErr("Доступ не выдан.");
+      } catch (e) { showErr(e.message); }
+    };
+    gate.querySelector("#fsPick").onclick = async () => {
+      try {
+        await finish(await window.showDirectoryPicker({ id: "mtt-data", mode: "readwrite" }));
+      } catch (e) { if (e.name !== "AbortError") showErr(e.message); }
+    };
+  });
+}
+
+// ---- URL hash ----
+function readHash() {
+  const h = location.hash.slice(1);
+  if (!h) return;
+  const p = new URLSearchParams(h);
+  const f = p.get("fmt"); if (FORMATS.some(x => x.id === f)) state.format = f;
+  const ph = p.get("phase"); if (ph) state.phase = ph;
+  const st = parseInt(p.get("stack"), 10); if (STACKS.includes(st)) state.stack = st;
+  const po = p.get("pos"); if (POSITIONS.includes(po)) state.position = po;
+}
+function writeHash() {
+  const p = new URLSearchParams({ fmt: state.format, phase: state.phase, pos: state.position, stack: String(state.stack) });
+  const h = "#" + p.toString();
+  if (location.hash !== h) history.replaceState(null, "", h);
+}
+
+// ---- rendering ----
+function renderTopbar() {
+  const fr = document.getElementById("formatRow");
+  fr.innerHTML = "";
+  for (const f of FORMATS) {
+    const b = document.createElement("button");
+    b.className = "pill" + (state.format === f.id ? " active" : "");
+    b.textContent = f.label;
+    b.onclick = () => { state.format = f.id; refreshAll(); };
+    fr.appendChild(b);
+  }
+  const pr = document.getElementById("phaseRow");
+  pr.innerHTML = "";
+  if (!state.phases.some(p => p.id === state.phase)) state.phase = state.phases[0].id;
+  for (const p of state.phases) {
+    const b = document.createElement("button");
+    b.className = "pill" + (state.phase === p.id ? " active" : "");
+    b.textContent = p.label;
+    if (POSITIONS.some(po => STACKS.some(s => slotExistsForStack(state.format, p.id, po, s)))) {
+      b.classList.add("has-chart");
+    }
+    b.onclick = () => { state.phase = p.id; refreshAll(); };
+    pr.appendChild(b);
+  }
+  const posRow = document.getElementById("positionRow");
+  posRow.innerHTML = "";
+  POSITIONS.forEach((po) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (state.position === po ? " active" : "");
+    b.textContent = po;
+    if (STACKS.some(s => slotExistsForStack(state.format, state.phase, po, s))) {
+      b.classList.add("has-chart");
+    }
+    b.onclick = () => { state.position = po; refreshAll(); };
+    posRow.appendChild(b);
+  });
+  const sr = document.getElementById("stackRow");
+  sr.innerHTML = "";
+  STACKS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (state.stack === s ? " active" : "");
+    b.textContent = s;
+    if (slotExistsForStack(state.format, state.phase, state.position, s)) b.classList.add("has-chart");
+    else b.classList.add("empty");
+    b.onclick = () => { state.stack = s; refreshAll(); };
+    sr.appendChild(b);
+  });
+}
+
+function renderBreadcrumb() {
+  const el = document.getElementById("breadcrumb");
+  const fmt = FORMATS.find(f => f.id === state.format)?.label || state.format;
+  const ph = state.phases.find(p => p.id === state.phase)?.label || state.phase;
+  el.innerHTML = `${fmt}<span class="sep">·</span>${ph}<span class="sep">·</span>${state.position}<span class="sep">·</span><span class="stack">${state.stack} BB</span>`;
+}
+
+// ---- Pane: one chart slot with its own viewport, zoom/pan, paste/drop ----
+class Pane {
+  constructor(side, label) {
+    this.side = side;
+    this.label = label;
+    this.key = "";
+    this.zoom = 1; this.tx = 0; this.ty = 0;
+
+    this.root = document.createElement("div");
+    this.root.className = "pane";
+    if (label) {
+      const lab = document.createElement("div");
+      lab.className = "pane-label";
+      lab.textContent = label;
+      this.root.appendChild(lab);
+    }
+    this.vp = document.createElement("div");
+    this.vp.className = "viewport";
+    this.img = document.createElement("img");
+    this.img.className = "hidden";
+    this.img.alt = "";
+    this.dz = document.createElement("div");
+    this.dz.className = "dropzone";
+    this.dz.textContent = "Ctrl+V — вставить скрин · перетащи PNG сюда";
+    this.vp.appendChild(this.img);
+    this.vp.appendChild(this.dz);
+    this.root.appendChild(this.vp);
+
+    this.bind();
+  }
+
+  focus() {
+    if (state.focused === this) return;
+    if (state.focused) state.focused.root.classList.remove("focused");
+    state.focused = this;
+    this.root.classList.add("focused");
+  }
+
+  applyTransform() {
+    this.img.style.transform =
+      `translate(-50%, -50%) translate(${this.tx}px, ${this.ty}px) scale(${this.zoom})`;
+  }
+
+  fit() {
+    if (!this.img.naturalWidth) return;
+    const sx = this.vp.clientWidth / this.img.naturalWidth;
+    const sy = this.vp.clientHeight / this.img.naturalHeight;
+    this.zoom = Math.min(sx, sy, 1) * 0.98;
+    this.tx = 0; this.ty = 0;
+    this.applyTransform();
+  }
+
+  async load(key) {
+    this.key = key;
+    const url = await urlFor(key);
+    if (!url) {
+      this.img.classList.add("hidden");
+      this.img.src = "";
+      this.dz.style.display = "flex";
+      return;
+    }
+    this.dz.style.display = "none";
+    this.img.src = url;
+    this.img.classList.remove("hidden");
+    this.img.onload = () => this.fit();
+  }
+
+  async save(blob) {
+    try {
+      await saveChart(this.key, blob);
+      toast("Сохранено: " + this.key);
+      refreshAll();
+    } catch (e) {
+      toast("Ошибка: " + e.message, true);
+    }
+  }
+
+  async deleteChart() {
+    if (!state.index[this.key]) return;
+    if (!confirm("Удалить чарт " + this.key + "?")) return;
+    await deleteChart(this.key);
+    toast("Удалено");
+    refreshAll();
+  }
+
+  bind() {
+    this.root.addEventListener("pointerenter", () => this.focus());
+    this.root.addEventListener("pointerdown", () => this.focus());
+
+    this.vp.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (this.img.classList.contains("hidden")) return;
+      const rect = this.vp.getBoundingClientRect();
+      const cx = e.clientX - rect.left - rect.width / 2;
+      const cy = e.clientY - rect.top - rect.height / 2;
+      const factor = Math.exp(-e.deltaY * 0.0015);
+      const newZoom = Math.max(0.05, Math.min(10, this.zoom * factor));
+      const k = newZoom / this.zoom;
+      this.tx = cx - k * (cx - this.tx);
+      this.ty = cy - k * (cy - this.ty);
+      this.zoom = newZoom;
+      this.applyTransform();
+    }, { passive: false });
+
+    let dragging = false, dx = 0, dy = 0;
+    this.vp.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      this.vp.classList.add("dragging");
+      dx = e.clientX - this.tx;
+      dy = e.clientY - this.ty;
+      try { this.vp.setPointerCapture(e.pointerId); } catch {}
+    });
+    this.vp.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      this.tx = e.clientX - dx;
+      this.ty = e.clientY - dy;
+      this.applyTransform();
+    });
+    const stop = (e) => {
+      dragging = false;
+      this.vp.classList.remove("dragging");
+      try { this.vp.releasePointerCapture(e.pointerId); } catch {}
+    };
+    this.vp.addEventListener("pointerup", stop);
+    this.vp.addEventListener("pointercancel", stop);
+
+    this.vp.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      this.dz.classList.add("active");
+      this.dz.style.display = "flex";
+    });
+    this.vp.addEventListener("dragleave", () => {
+      this.dz.classList.remove("active");
+      if (state.index[this.key]) this.dz.style.display = "none";
+    });
+    this.vp.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      this.dz.classList.remove("active");
+      this.focus();
+      const f = e.dataTransfer.files?.[0];
+      if (f && f.type === "image/png") await this.save(f);
+      else toast("Только PNG", true);
+    });
+  }
+}
+
+async function renderImage() {
+  const main = document.getElementById("main");
+  // Remove existing panes but keep breadcrumb + hint
+  for (const p of state.panes) p.root.remove();
+  state.panes = [];
+  state.focused = null;
+
+  const slots = currentKeys();
+  for (const sl of slots) {
+    const pane = new Pane(sl.side, sl.label);
+    main.appendChild(pane.root);
+    state.panes.push(pane);
+    await pane.load(sl.key);
+  }
+  // Focus the first pane by default
+  if (state.panes.length) state.panes[0].focus();
+}
+
+function refreshAll() {
+  writeHash();
+  renderTopbar();
+  renderBreadcrumb();
+  renderImage();
+}
+
+function setupPaste() {
+  document.addEventListener("paste", async (e) => {
+    for (const it of e.clipboardData?.items || []) {
+      if (it.type === "image/png") {
+        e.preventDefault();
+        const f = it.getAsFile();
+        if (f && state.focused) await state.focused.save(f);
+        return;
+      }
+    }
+  });
+  window.addEventListener("resize", () => {
+    for (const p of state.panes) p.fit();
+  });
+}
+
+// ---- keyboard ----
+function setupKeyboard() {
+  document.addEventListener("keydown", async (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    const si = STACKS.indexOf(state.stack);
+    const pi = state.phases.findIndex(p => p.id === state.phase);
+    const poi = POSITIONS.indexOf(state.position);
+
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (poi > 0) { state.position = POSITIONS[poi - 1]; refreshAll(); }
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (poi < POSITIONS.length - 1) { state.position = POSITIONS[poi + 1]; refreshAll(); }
+      return;
+    }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      if (e.shiftKey) {
+        if (pi > 0) { state.phase = state.phases[pi - 1].id; refreshAll(); }
+      } else if (si > 0) { state.stack = STACKS[si - 1]; refreshAll(); }
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      if (e.shiftKey) {
+        if (pi < state.phases.length - 1) { state.phase = state.phases[pi + 1].id; refreshAll(); }
+      } else if (si < STACKS.length - 1) { state.stack = STACKS[si + 1]; refreshAll(); }
+    } else if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
+      e.preventDefault();
+      const i = FORMATS.findIndex(f => f.id === state.format);
+      state.format = FORMATS[(i + 1) % FORMATS.length].id;
+      refreshAll();
+    } else if (/^[1-9]$/.test(e.key)) {
+      const n = parseInt(e.key, 10) - 1;
+      if (n < STACKS.length) { state.stack = STACKS[n]; refreshAll(); }
+    } else if (e.key === "0") {
+      for (const p of state.panes) p.fit();
+    } else if (e.key === "Delete") {
+      if (state.focused) await state.focused.deleteChart();
+    }
+  });
+}
+
+// ---- init ----
+(async function init() {
+  readHash();
+  await connectDataDir();
+  await loadPhasesFromConfig();
+  await scanIndex();
+  setupPaste();
+  setupKeyboard();
+  refreshAll();
+  window.addEventListener("hashchange", () => { readHash(); refreshAll(); });
+})();
+</script>
+</body>
+</html>

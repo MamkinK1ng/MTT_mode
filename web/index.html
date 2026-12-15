@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="context-card" id="contextCard"></div>
+    <div class="position-cards" id="positionCards"></div>
+  </div>
+
+  <div class="view-tabs" id="viewTabs">
+    <button data-view="chart" class="active">Чарт</button>
+    <button data-view="coverage">Покрытие</button>
+    <a href="ranges.html" style="margin-left:auto;align-self:center;color:var(--text-dim);text-decoration:none;font-size:13px;padding:4px 10px;">Charter →</a>
+  </div>
+
+  <div class="main-area" id="mainArea">
+    <div class="action-row" id="actionButtons"></div>
+    <div class="viewport" id="viewport">
+      <img id="chartImage" alt="">
+      <div class="dropzone" id="dropzone">Ctrl+V чтобы вставить скрин, или перетащи файл сюда</div>
+      <div class="viewport-hint">колесо — зум · перетаскивание — панорама · 0 — сброс · Delete — удалить чарт</div>
+    </div>
+  </div>
+
+  <div class="coverage" id="coverageArea" style="display:none;"></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Библиотека решений</h2>
+      <button class="close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-filters" id="modalFilters"></div>
+      <div class="modal-main">
+        <div class="modal-main-toolbar">
+          <span class="count" id="stackCount"></span>
+          <div class="actions">
+            <button class="btn primary" id="addStackBtn">+ Добавить стек-сет</button>
+          </div>
+        </div>
+        <div class="table-scroll" id="tableScroll"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="storage.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
