@@ -2004,6 +2004,26 @@
       },
       "bounties": {},
       "starred": false
+    },
+    {
+      "id": "smxpr1wwn5k78",
+      "ttype": "classic",
+      "field": 500,
+      "phase": "10left",
+      "table_size": 8,
+      "avg": 20,
+      "stacks": {
+        "UTG": 10,
+        "UTG1": 33,
+        "LJ": 36,
+        "HJ": 38,
+        "CO": 29,
+        "BTN": 13,
+        "SB": 15,
+        "BB": 40
+      },
+      "bounties": {},
+      "starred": false
     }
   ]
 }
